@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+
+const isEn = Astro.url.pathname.startsWith('/en/') || Astro.url.pathname === '/en';
+const t = isEn
+  ? {
+      code: '404',
+      title: 'This page is not available.',
+      desc: 'The address may have moved, been renamed, or never existed. Here are the pages most people are looking for.',
+      home: 'Back to home',
+      contact: 'Talk to us',
+      groups: [
+        ['Services', '/en/services/'],
+        ['Portfolio', '/en/portfolio/'],
+        ['About Us', '/en/about-us/'],
+        ['Careers', '/en/careers/'],
+        ['Blog', '/en/blog/'],
+        ['Free SEO Audit', '/en/audit/'],
+      ] as [string, string][],
+    }
+  : {
+      code: '404',
+      title: 'Halaman ini tidak tersedia.',
+      desc: 'Alamatnya mungkin sudah dipindahkan, diganti nama, atau memang tidak pernah ada. Berikut halaman yang paling sering dicari.',
+      home: 'Kembali ke beranda',
+      contact: 'Hubungi kami',
+      groups: [
+        ['Layanan', '/layanan/'],
+        ['Portofolio', '/portofolio/'],
+        ['Tentang Kami', '/tentang/'],
+        ['Karir', '/karir/'],
+        ['Blog', '/blog/'],
+        ['Audit SEO Gratis', '/audit/'],
+      ] as [string, string][],
+    };
+const path = Astro.url.pathname;
+---
+
+<Layout title={`404 | LUMOVELO`} description={t.desc} noindex={true}>
+  <main class="mx-auto flex min-h-[70vh] max-w-4xl flex-col justify-center px-6 py-20 sm:px-8">
+    <p class="font-mono text-xs font-bold uppercase tracking-[0.3em] text-blue-600">{t.code}</p>
+    <h1 class="mt-5 font-display text-4xl font-black leading-[1.05] text-[#171512] sm:text-6xl">{t.title}</h1>
+    <p class="mt-5 max-w-2xl text-base font-medium leading-7 text-[#6b655d]">{t.desc}</p>
+    <p class="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-[#d8d1c5] bg-[#f7f4ef] px-4 py-2 font-mono text-xs text-[#6b655d]">
+      <span class="text-[#8a8176]">Path:</span> {path}
+    </p>
+
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href={isEn ? '/en/' : '/'} class="inline-flex min-h-12 items-center rounded-full bg-[#171512] px-6 text-xs font-black uppercase tracking-wide text-[#f7f4ef] transition-colors hover:bg-[#39352f]">
+        {t.home}
+      </a>
+      <a href={isEn ? '/en/contact/' : '/kontak/'} class="inline-flex min-h-12 items-center rounded-full border border-[#211f1c]/15 px-6 text-xs font-black uppercase tracking-wide text-[#211f1c] transition-colors hover:bg-[#eee9e1]">
+        {t.contact}
+      </a>
+    </div>
+
+    <nav class="mt-14 border-t border-[#211f1c]/10 pt-8" aria-label={isEn ? 'Popular pages' : 'Halaman populer'}>
+      <ul class="grid gap-x-8 gap-y-1 sm:grid-cols-2">
+        {t.groups.map(([label, href]) => (
+          <li>
+            <a href={href} class="flex min-h-11 items-center justify-between text-sm font-bold text-[#211f1c] hover:text-blue-600">
+              {label}
+              <span class="text-[#8a8176]" aria-hidden="true">/</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </main>
+  <Footer />
+</Layout>
