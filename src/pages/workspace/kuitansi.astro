@@ -190,11 +190,6 @@ import Layout from '../../layouts/Layout.astro';
         <!-- Paper receipt card -->
         <div id="paper-preview" class="w-full max-w-[210mm] bg-white text-black p-10 md:p-12 shadow-2xl rounded border border-slate-200 flex flex-col font-serif relative overflow-hidden" style="background-color: #faf9f6;">
           
-          <!-- Security grid overlay (Subtle receipt frame) -->
-          <div class="absolute inset-4 border-2 border-double border-slate-700 pointer-events-none p-2 rounded">
-            <div class="w-full h-full border border-dashed border-slate-400"></div>
-          </div>
-
           <!-- Content Wrapper -->
           <div class="relative z-10 p-4 space-y-6">
             <!-- Receipt Header -->
@@ -293,11 +288,17 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Print Isolation CSS Styling -->
   <style is:global>
     @media print {
-      /* Hide workspace elements */
       .no-print, header, aside, .lg\:hidden {
         display: none !important;
       }
-      
+
+      /* Chrome only drops its generated header/footer (URL, date, page no) when page-margin boxes exist */
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+        @bottom-center { content: ""; }
+      }
+
       body, html {
         background-color: white !important;
         color: black !important;
@@ -329,12 +330,8 @@ import Layout from '../../layouts/Layout.astro';
         font-size: 11pt !important;
         position: relative !important;
         color: black !important;
-      }
-
-      /* Adjust print container margins */
-      @page {
-        size: A4 landscape;
-        margin: 15mm;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
     }
   </style>
@@ -342,6 +339,7 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Client-side Receipt Script -->
   <script>
     import { supabase } from '../../lib/supabase';
+    import { toDbDate } from '../../lib/date';
     // Templates Presets Data
     const PRESETS = {
       dp: {
@@ -840,7 +838,14 @@ import Layout from '../../layouts/Layout.astro';
       const docNum = elNumber.value.trim();
       const clientName = elFrom.value.trim();
       const amount = parseFloat(elAmount.value) || 0;
-      const docDate = elDate.value;
+      const docDate = toDbDate(elDate.value);
+
+      if (!docDate) {
+        btnSaveDb.disabled = false;
+        btnSaveDb.innerText = '💾 Simpan Ke Database';
+        showToast('Tanggal transaksi tidak valid. Contoh: 27 Juni 2026.', 'error');
+        return;
+      }
 
       try {
         const { error } = await supabase
@@ -867,7 +872,7 @@ import Layout from '../../layouts/Layout.astro';
         if (error) throw error;
         showToast('Kuitansi berhasil disimpan ke database!', 'success');
       } catch (err: any) {
-        showToast(err.message || 'Gagal menyimpan kuitansi.', 'error');
+        showToast(err?.message || 'Gagal menyimpan kuitansi.', 'error');
       } finally {
         btnSaveDb.disabled = false;
         btnSaveDb.innerText = '💾 Simpan Ke Database';

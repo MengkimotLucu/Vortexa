@@ -302,36 +302,57 @@ import Layout from '../../layouts/Layout.astro';
 
   <style is:global>
     @media print {
-      body * {
-        visibility: hidden;
-      }
-      .no-print {
+      .no-print, header, aside, .lg\:hidden {
         display: none !important;
       }
-      #preview-panel, #preview-panel * {
-        visibility: visible;
+
+      /* Chromium hanya menghapus header/footer bawaan (URL, tanggal, halaman) jika ada page-margin box */
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+        @bottom-center { content: ""; }
       }
-      #preview-panel {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100% !important;
+
+      body, html {
+        background-color: white !important;
+        color: black !important;
         height: auto !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        background: white !important;
+        min-height: auto !important;
+        overflow: visible !important;
       }
-      #paper-preview {
-        box-shadow: none !important;
-        border: none !important;
+
+      #preview-panel {
+        display: block !important;
+        background: transparent !important;
         padding: 0 !important;
         margin: 0 !important;
+        overflow: visible !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      #paper-preview {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        background: #ffffff !important;
+        font-size: 11pt !important;
+        position: relative !important;
+        color: black !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
     }
   </style>
 
   <script>
     import { supabase } from '../../lib/supabase';
+    import { toDbDate } from '../../lib/date';
     const presets = {
       full: {
         number: '004/BAST-LV/VI/2026',
@@ -626,7 +647,7 @@ import Layout from '../../layouts/Layout.astro';
       const docNum = bastNumInput.value.trim();
       const clientName = clientNameInput.value.trim();
       const clientCompany = clientCompanyInput.value.trim();
-      const docDate = bastDateInput.value;
+      const docDate = toDbDate(bastDateInput.value);
 
       try {
         const { error } = await supabase

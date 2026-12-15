@@ -324,11 +324,17 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Print Isolation CSS Styling -->
   <style is:global>
     @media print {
-      /* Hide workspace elements */
       .no-print, header, aside, .lg\:hidden {
         display: none !important;
       }
-      
+
+      /* Chromium hanya menghapus header/footer bawaan (URL, tanggal, halaman) jika ada page-margin box */
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+        @bottom-center { content: ""; }
+      }
+
       body, html {
         background-color: white !important;
         color: black !important;
@@ -356,16 +362,12 @@ import Layout from '../../layouts/Layout.astro';
         width: 100% !important;
         max-width: 100% !important;
         min-height: auto !important;
-        background: white !important;
+        background: #ffffff !important;
         font-size: 11pt !important;
         position: relative !important;
         color: black !important;
-      }
-
-      /* Page margins for A4 printing */
-      @page {
-        size: A4;
-        margin: 25mm 20mm 25mm 20mm;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
     }
   </style>
@@ -373,6 +375,7 @@ import Layout from '../../layouts/Layout.astro';
   <!-- Client-side Interactive Script -->
   <script>
     import { supabase } from '../../lib/supabase';
+    import { toDbDate } from '../../lib/date';
     // Templates Presets Data
     const PRESETS = {
       tech: {
@@ -821,7 +824,7 @@ import Layout from '../../layouts/Layout.astro';
       const docNum = elNumber.value.trim();
       const clientName = elP2Name.value.trim();
       const clientCompany = elP2Comp.value.trim();
-      const docDate = elDate.value;
+      const docDate = toDbDate(elDate.value);
 
       try {
         const { error } = await supabase
