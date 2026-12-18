@@ -11,9 +11,7 @@ const route = (path: string) => {
     '/layanan/web/': '/services/web-development/',
     '/layanan/ai/': '/services/ai-automation/',
     '/layanan/seo/': '/services/seo/',
-    '/layanan/video/': '/services/video-production/',
-    '/layanan/keamanan-jaringan/': '/services/network-security/',
-    '/layanan/qa/': '/services/software-testing/'
+    '/layanan/maintenance/': '/services/maintenance/'
   };
   return `/en${englishRoutes[path] || path}`;
 };
@@ -28,19 +26,15 @@ const copy = isEn
   : { services: "Layanan", information: "Informasi", consultation: "Mulai Diskusi", menu: "Menu", close: "Tutup menu", navAria: "Navigasi utama" };
 
 const serviceNav = isEn ? [
-  ["Website & Web Apps", "Conversion-focused landing pages and company websites.", route("/layanan/web/")],
-  ["AI Integration", "Workflow automation and custom AI assistants.", route("/layanan/ai/")],
-  ["Advanced SEO", "Organic traffic and search conversion optimization.", route("/layanan/seo/")],
-  ["Video & Creative Assets", "Creative video editing and visual media production.", route("/layanan/video/")],
-  ["Network Security", "System, endpoint, and professional firewall protection.", route("/layanan/keamanan-jaringan/")],
-  ["Software QA & Testing", "Functional, load, and automated application testing.", route("/layanan/qa/")],
+  ["Website Development", "Conversion-focused landing pages and company websites.", route("/layanan/web/")],
+  ["SEO", "Organic traffic and search conversion optimization.", route("/layanan/seo/")],
+  ["AI Automation", "Workflow automation and custom AI assistants.", route("/layanan/ai/")],
+  ["Maintenance & Care Plan", "Monthly backups, updates, monitoring, and fixes.", route("/layanan/maintenance/")],
 ] : [
-  ["Website & Web Apps", "Landing page & profile penunjang konversi.", route("/layanan/web/")],
-  ["AI Integration", "Otomatisasi alur kerja dan agen chatbot.", route("/layanan/ai/")],
-  ["Advanced SEO", "Optimasi traffic dan funnel pemasaran digital.", route("/layanan/seo/")],
-  ["Video & Creative Assets", "Penyuntingan video kreatif & media visual.", route("/layanan/video/")],
-  ["Keamanan Jaringan", "Proteksi sistem, endpoint & setup firewall profesional.", route("/layanan/keamanan-jaringan/")],
-  ["Software QA & Testing", "Uji fungsional, performa beban, & otomatisasi aplikasi.", route("/layanan/qa/")],
+  ["Website Development", "Landing page & profile penunjang konversi.", route("/layanan/web/")],
+  ["SEO", "Optimasi traffic dan funnel pemasaran digital.", route("/layanan/seo/")],
+  ["AI Automation", "Otomatisasi alur kerja dan agen chatbot.", route("/layanan/ai/")],
+  ["Maintenance & Care Plan", "Backup, update, monitoring & perbaikan bulanan.", route("/layanan/maintenance/")],
 ];
 
 const infoNav = isEn ? [

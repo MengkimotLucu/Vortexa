@@ -8,8 +8,30 @@ import imgFruit from "../assets/portfolio-buah-mockup.webp";
 import imgMaintenance from "../assets/portfolio-maintenance.webp";
 import imgRedesign from "../assets/portfolio-redesign-web.webp";
 
+interface Props { lang?: string }
+const lang = Astro.props.lang === 'en' ? 'en' : 'id';
+
 const waNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || "6285624353611";
-const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent("Halo Lumovelo, saya ingin konsultasi pembuatan website.")}`;
+const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+  lang === 'en' ? "Hi Lumovelo, I'd like a website consultation." : "Halo Lumovelo, saya ingin konsultasi pembuatan website."
+)}`;
+
+const t = {
+  id: {
+    eyebrow: "Website Development / SEO / AI Automation",
+    h1: "Solusi Digital untuk Bisnis yang Bertumbuh.",
+    sub: "Lumovelo membantu bisnis, UMKM, startup, dan perusahaan membangun website profesional yang cepat, responsif, SEO-friendly, dan dirancang untuk menghasilkan pelanggan.",
+    cta1: "Mulai Konsultasi",
+    cta2: "Lihat Project",
+  },
+  en: {
+    eyebrow: "Website Development / SEO / AI Automation",
+    h1: "Digital Solutions for Growing Businesses.",
+    sub: "Lumovelo helps businesses, SMEs, startups, and enterprises build fast, responsive, SEO-friendly websites designed to generate customers.",
+    cta1: "Start a Consultation",
+    cta2: "View Projects",
+  },
+}[lang];
 
 const projects = [
   {
@@ -85,19 +107,19 @@ const process = [
 <main class="lv-home bg-[#f7f4ef] text-[#141414] min-h-screen">
   <section class="relative mx-auto grid max-w-7xl overflow-hidden px-5 pb-14 pt-20 lg:min-h-[650px] lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:pb-20 lg:pt-24">
     <div class="relative z-10 flex flex-col justify-center">
-      <p class="text-[11px] font-black uppercase tracking-[0.18em] text-black/50">Website Development / SEO / AI Automation</p>
+      <p class="text-[11px] font-black uppercase tracking-[0.18em] text-black/50">{t.eyebrow}</p>
       <h1 class="mt-5 max-w-2xl text-[2.75rem] font-black leading-[0.94] sm:text-6xl lg:text-7xl">
-        Solusi Digital untuk Bisnis yang Bertumbuh.
+        {t.h1}
       </h1>
       <p class="mt-6 max-w-xl text-sm font-semibold leading-7 text-black/60">
-        Lumovelo membantu bisnis, UMKM, startup, dan perusahaan membangun website profesional yang cepat, responsif, SEO-friendly, dan dirancang untuk menghasilkan pelanggan.
+        {t.sub}
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-3">
         <a href={waUrl} target="_blank" rel="noopener noreferrer" class="rounded-full bg-blue-600 px-5 py-3 text-xs font-black uppercase tracking-wide text-white shadow-sm">
-          Mulai Konsultasi
+          {t.cta1}
         </a>
         <a href="#project" class="rounded-full border border-black/15 px-5 py-3 text-xs font-black uppercase tracking-wide text-black">
-          Lihat Project
+          {t.cta2}
         </a>
       </div>
       <div class="mt-12 grid max-w-lg grid-cols-3 gap-6 pt-6">

@@ -1,0 +1,249 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Footer from "../../components/Footer.astro";
+
+const lang = Astro.currentLocale === "en" ? "en" : "id";
+const waNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || "6285624353611";
+
+const content = {
+  id: {
+    title: "Jasa Maintenance & Care Plan Website | LUMOVELO",
+    header: "WEBSITE MAINTENANCE & CARE PLAN",
+    headline: "Website Anda Tetap Cepat, Aman, dan Terurus.",
+    desc: "Website yang dibiarkan tanpa perawatan lambat, rawan rusak, dan kalah dari kompetitor. Lumovelo merawat website Anda setiap bulan: update, backup, monitoring, dan perbaikan kecil.",
+    cta: "Tanya Paket Maintenance",
+    secondary: "Kirim Brief Proyek",
+    pricingHeader: "/ PAKET PERAWATAN BULANAN",
+    pricingTitle: "Biaya Bulanan, Tenang Sepanjang Tahun",
+    faqHeader: "/ PERTANYAAN UMUM",
+  },
+  en: {
+    title: "Website Maintenance & Care Plan Services | LUMOVELO",
+    header: "WEBSITE MAINTENANCE & CARE PLAN",
+    headline: "Keep Your Website Fast, Secure, and Maintained.",
+    desc: "An uncared-for website slows down, breaks, and loses to competitors. Lumovelo maintains your site every month: updates, backups, monitoring, and small fixes.",
+    cta: "Ask About Maintenance",
+    secondary: "Send Project Brief",
+    pricingHeader: "/ MONTHLY CARE PACKAGES",
+    pricingTitle: "A Small Monthly Cost, a Year of Peace of Mind",
+    faqHeader: "/ FREQUENTLY ASKED QUESTIONS",
+  },
+}[lang];
+
+const packages = [
+  {
+    name: lang === "en" ? "Care Basic" : "Care Basic",
+    price: lang === "en" ? "Rp300.000 / mo" : "Rp300.000 / bln",
+    period: lang === "en" ? "Monthly" : "Bulanan",
+    features:
+      lang === "en"
+        ? [
+            "Monthly automated backup",
+            "Uptime & error monitoring",
+            "Security & dependency updates",
+            "Minor content edit (2x / month)",
+            "Email support < 3 working days",
+          ]
+        : [
+            "Backup otomatis bulanan",
+            "Monitoring uptime & error",
+            "Update keamanan & dependency",
+            "Edit konten minor (2x / bulan)",
+            "Support email < 3 hari kerja",
+          ],
+  },
+  {
+    name: lang === "en" ? "Care Pro" : "Care Pro",
+    price: lang === "en" ? "Rp750.000 / mo" : "Rp750.000 / bln",
+    period: lang === "en" ? "Monthly" : "Bulanan",
+    popular: true,
+    features:
+      lang === "en"
+        ? [
+            "Weekly backup + 1-click restore",
+            "Uptime monitoring with WhatsApp alert",
+            "Monthly technical SEO health check",
+            "Speed audit & optimization notes",
+            "Content edit (5x / month)",
+            "Priority WhatsApp support < 24h",
+          ]
+        : [
+            "Backup mingguan + restore 1 klik",
+            "Monitoring uptime + notifikasi WhatsApp",
+            "Cek kesehatan technical SEO bulanan",
+            "Audit kecepatan & rekomendasi optimasi",
+            "Edit konten (5x / bulan)",
+            "Support WhatsApp prioritas < 24 jam",
+          ],
+  },
+  {
+    name: lang === "en" ? "Care Elite" : "Care Elite",
+    price: lang === "en" ? "Rp1.500.000 / mo" : "Rp1.500.000 / bln",
+    period: lang === "en" ? "Monthly" : "Bulanan",
+    features:
+      lang === "en"
+        ? [
+            "Daily backup + disaster recovery plan",
+            "Uptime & security monitoring 24/7",
+            "Monthly performance report (PageSpeed + GSC)",
+            "Bug fixing & feature tweaks included",
+            "Content edit (unlimited minor)",
+            "Dedicated support < 12h",
+          ]
+        : [
+            "Backup harian + rencana disaster recovery",
+            "Monitoring uptime & keamanan 24/7",
+            "Laporan performa bulanan (PageSpeed + GSC)",
+            "Perbaikan bug & tweak fitur termasuk",
+            "Edit konten minor (tidak terbatas)",
+            "Support khusus < 12 jam",
+          ],
+  },
+];
+
+const waLink = (text: string) => `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+const waPrimary = waLink(
+  lang === "en"
+    ? "Hi Lumovelo, I'd like to ask about the maintenance care plan. My website: "
+    : "Halo Lumovelo, saya mau tanya paket maintenance website. Website saya: "
+);
+const contactLink = lang === "en" ? "/en/contact/" : "/kontak/";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: lang === "en" ? "Website Maintenance & Care Plan - LUMOVELO" : "Jasa Maintenance Website & Care Plan - LUMOVELO",
+  image: "https://www.lumovelo.com/og-image.png",
+  description:
+    lang === "en"
+      ? "Monthly website maintenance: backups, updates, monitoring, and bug fixes for websites built by Lumovelo or any developer."
+      : "Perawatan website bulanan: backup, update, monitoring, dan perbaikan bug untuk website buatan Lumovelo maupun developer lain.",
+  provider: { "@type": "Organization", name: "LUMOVELO", url: "https://www.lumovelo.com" },
+  offers: {
+    "@type": "AggregateOffer",
+    priceCurrency: "IDR",
+    lowPrice: "300000",
+    highPrice: "1500000",
+    offerCount: String(packages.length),
+    offers: packages.map((pkg) => ({
+      "@type": "Offer",
+      name: pkg.name,
+      price: pkg.price.replace(/[^0-9]/g, ""),
+      priceCurrency: "IDR",
+      url: "https://www.lumovelo.com/layanan/maintenance/",
+    })),
+  },
+};
+
+const faqs = {
+  id: [
+    { q: "Apakah paket maintenance tersedia untuk website buatan developer lain?", a: "Ya. Kami menerima perawatan website dari developer lain setelah audit awal untuk memastikan akses, struktur, dan backup sudah aman. Audit awal gratis untuk pemilik website yang ingin pindah perawatan." },
+    { q: "Apakah kontrak maintenance terikat jangka panjang?", a: "Tidak. Paket berjalan bulanan dan bisa dihentikan kapan saja. Tidak ada biaya penalti atau komitmen tahunan." },
+    { q: "Bedanya maintenance dengan SEO retainer?", a: "Maintenance menjaga website tetap sehat, cepat, dan aman. SEO retainer berfokus menaikkan visibilitas dan traffic di Google. Keduanya bisa digabung sesuai kebutuhan." },
+  ],
+  en: [
+    { q: "Do you maintain websites built by another developer?", a: "Yes. We take over maintenance of third-party websites after a short audit to confirm access, structure, and backups. The initial audit is free for owners who want to move their care plan to us." },
+    { q: "Is there a long-term contract?", a: "No. Plans are billed monthly and can be cancelled at any time. No penalties or annual commitment." },
+    { q: "How is maintenance different from an SEO retainer?", a: "Maintenance keeps your website healthy, fast, and secure. An SEO retainer focuses on growing organic visibility and traffic. Both can be combined." },
+  ],
+}[lang];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+};
+---
+
+<Layout title={content.title} description={content.desc} schema={[schema, faqSchema]}>
+  <main class="bg-white min-h-screen font-sans">
+    <section class="max-w-6xl mx-auto px-6 py-16 relative">
+      <div class="max-w-3xl mx-auto text-center">
+        <span class="text-xs font-mono font-bold tracking-widest text-blue-600 uppercase mb-3 block">
+          {content.header}
+        </span>
+        <h1 class="font-display font-black text-4xl sm:text-5xl text-slate-900 leading-[1.15] uppercase tracking-tight">
+          {content.headline}
+        </h1>
+        <p class="text-slate-500 mt-6 text-base sm:text-lg leading-relaxed font-semibold">
+          {content.desc}
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href={waPrimary} target="_blank" rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs uppercase tracking-wider transition-all">
+            {content.cta}
+          </a>
+          <a href={contactLink}
+            class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-2xl bg-white border-2 border-slate-900 text-slate-900 font-black text-xs uppercase tracking-wider transition-all hover:bg-slate-900 hover:text-white">
+            {content.secondary}
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-20 text-center mb-8">
+        <span class="font-mono font-bold text-xs tracking-widest text-blue-600 uppercase block mb-2">
+          {content.pricingHeader}
+        </span>
+        <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 uppercase">
+          {content.pricingTitle}
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+        {packages.map((pkg) => {
+          const pkgWa = waLink(
+            lang === "en"
+              ? `Hi Lumovelo, I'm interested in the "${pkg.name}" maintenance plan (${pkg.price}).`
+              : `Halo Lumovelo, saya tertarik paket maintenance "${pkg.name}" (${pkg.price}).`
+          );
+          return (
+            <div class={`border-2 p-6 rounded-2xl flex flex-col justify-between min-h-[420px] ${pkg.popular ? "border-slate-900 bg-white shadow-[4px_4px_0px_#2563eb]" : "border-blue-600/10 bg-slate-50/50"}`}>
+              <div>
+                <h3 class="font-display font-black text-base text-slate-900 uppercase">{pkg.name}</h3>
+                <div class="my-3">
+                  <div class="text-[8px] font-mono text-slate-600 font-bold uppercase tracking-widest">{lang === "en" ? "Investment" : "Investasi"}</div>
+                  <div class="text-xl font-display font-black text-blue-600 mt-0.5">{pkg.price}</div>
+                  <div class="text-[10px] font-mono text-slate-400 uppercase tracking-widest">{pkg.period}</div>
+                </div>
+                <ul class="space-y-2 text-xs text-slate-600 font-semibold border-t border-slate-200/40 pt-3">
+                  {pkg.features.map((f) => (
+                    <li class="flex items-start gap-1.5 leading-relaxed">
+                      <svg class="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      <span class="text-[11px]">{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <a href={pkgWa} target="_blank" rel="noopener noreferrer"
+                class={`w-full inline-flex items-center justify-center py-2.5 mt-6 rounded-xl border-2 font-black text-xs uppercase tracking-wider ${pkg.popular ? "border-emerald-500 bg-emerald-500 hover:bg-emerald-600 text-white" : "border-slate-200 bg-white hover:bg-slate-50 text-slate-700"}`}>
+                {lang === "en" ? "Consult Now" : "Konsultasi"}
+              </a>
+            </div>
+          );
+        })}
+      </div>
+
+      <div class="mt-20 max-w-3xl mx-auto">
+        <span class="font-mono font-bold text-xs tracking-widest text-blue-600 uppercase block mb-6 text-center">{content.faqHeader}</span>
+        <div class="space-y-4">
+          {faqs.map((faq) => (
+            <details class="border border-slate-200 rounded-2xl p-5 group">
+              <summary class="font-black text-sm text-slate-900 cursor-pointer list-none flex justify-between items-center">
+                {faq.q}
+                <span class="text-blue-600 group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-xs text-slate-600 leading-relaxed font-medium mt-3">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

@@ -354,7 +354,7 @@ const services = {
     ]
   },
   marketing: {
-    label: lang === 'en' ? 'AI, SEO & Video' : 'Layanan AI, SEO, & Video Editing',
+    label: lang === 'en' ? 'AI, SEO, Video & Care' : 'Layanan AI, SEO, Video & Maintenance',
     items: [
       {
         id: 'ai-automation',
@@ -679,6 +679,88 @@ const services = {
               'Desain materi cetak / kemasan (Packaging & Merchandise design)',
               'Revisi: Bebas bertahap selama alur masa kerja aktif',
               'Benefit: Solusi total divisi kreatif visual yang siap mendukung segala kebutuhan desain harian skala korporat Anda.'
+            ]
+          }
+        ]
+      },
+      {
+        id: 'maintenance',
+        label: lang === 'en' ? 'Maintenance & Care Plan' : 'Maintenance & Care Plan',
+        desc: lang === 'en'
+          ? 'Monthly website care: backups, security updates, uptime monitoring, and small fixes.'
+          : 'Perawatan website bulanan: backup, update keamanan, monitoring uptime, dan perbaikan kecil.',
+        packages: [
+          {
+            name: 'Care Basic',
+            price: lang === 'en' ? 'Rp300.000 / mo' : 'Rp300.000 / bln',
+            features: lang === 'en' ? [
+              'Monthly automated backup',
+              'Uptime & error monitoring',
+              'Security & dependency updates',
+              'Minor content edit (2x / month)',
+              'Email support < 3 working days'
+            ] : [
+              'Backup otomatis bulanan',
+              'Monitoring uptime & error',
+              'Update keamanan & dependency',
+              'Edit konten minor (2x / bulan)',
+              'Support email < 3 hari kerja'
+            ]
+          },
+          {
+            name: 'Care Pro',
+            price: lang === 'en' ? 'Rp750.000 / mo' : 'Rp750.000 / bln',
+            popular: true,
+            features: lang === 'en' ? [
+              'Weekly backup + 1-click restore',
+              'Uptime monitoring with WhatsApp alert',
+              'Monthly technical SEO health check',
+              'Speed audit & optimization notes',
+              'Content edit (5x / month)',
+              'Priority WhatsApp support < 24h'
+            ] : [
+              'Backup mingguan + restore 1 klik',
+              'Monitoring uptime + notifikasi WhatsApp',
+              'Cek kesehatan technical SEO bulanan',
+              'Audit kecepatan & rekomendasi optimasi',
+              'Edit konten (5x / bulan)',
+              'Support WhatsApp prioritas < 24 jam'
+            ]
+          },
+          {
+            name: 'Care Elite',
+            price: lang === 'en' ? 'Rp1.500.000 / mo' : 'Rp1.500.000 / bln',
+            features: lang === 'en' ? [
+              'Daily backup + disaster recovery plan',
+              'Uptime & security monitoring 24/7',
+              'Monthly performance report (PageSpeed + GSC)',
+              'Bug fixing & feature tweaks included',
+              'Content edit (unlimited minor)',
+              'Dedicated support < 12h'
+            ] : [
+              'Backup harian + rencana disaster recovery',
+              'Monitoring uptime & keamanan 24/7',
+              'Laporan performa bulanan (PageSpeed + GSC)',
+              'Perbaikan bug & tweak fitur termasuk',
+              'Edit konten minor (tidak terbatas)',
+              'Support khusus < 12 jam'
+            ]
+          },
+          {
+            name: lang === 'en' ? 'Custom SLA' : 'SLA Kustom',
+            price: lang === 'en' ? 'Contact Us' : 'Hubungi Kami',
+            features: lang === 'en' ? [
+              'Custom response-time SLA',
+              'Multi-site / multi-brand coverage',
+              'Dedicated maintenance window',
+              'On-call emergency support',
+              'Quarterly growth & performance review'
+            ] : [
+              'SLA waktu respons kustom',
+              'Cakupan multi-situs / multi-brand',
+              'Jendela maintenance khusus',
+              'Dukungan darurat on-call',
+              'Review performa & pertumbuhan kuartalan'
             ]
           }
         ]
